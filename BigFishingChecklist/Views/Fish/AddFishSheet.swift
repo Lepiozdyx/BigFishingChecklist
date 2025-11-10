@@ -1,0 +1,73 @@
+import SwiftUI
+
+struct AddFishSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject var viewModel: FishViewModel
+    
+    @State private var name = ""
+    @State private var quantity = ""
+    @State private var catchDescription = ""
+    @State private var selectedImage: UIImage?
+    
+    private var canSave: Bool {
+        !name.isEmpty && !quantity.isEmpty && Int(quantity) != nil
+    }
+    
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Fish Name/Type", text: $name)
+                    TextField("Quantity Caught", text: $quantity)
+                        .keyboardType(.numberPad)
+                }
+                
+                Section("Description") {
+                    TextEditor(text: $catchDescription)
+                        .frame(minHeight: 100)
+                }
+                
+                Section("Image") {
+                    HStack {
+                        Spacer()
+                        PhotoPickerButton(selectedImage: $selectedImage, placeholder: "Add Photo")
+                        Spacer()
+                    }
+                }
+            }
+            .navigationTitle("Add Catch")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") {
+                        dismiss()
+                    }
+                }
+                
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        saveCatch()
+                    }
+                    .disabled(!canSave)
+                }
+            }
+        }
+    }
+    
+    private func saveCatch() {
+        guard let quantityValue = Int(quantity) else { return }
+        
+        let fishCatch = FishCatch(
+            name: name,
+            quantity: quantityValue,
+            catchDescription: catchDescription.isEmpty ? nil : catchDescription
+        )
+        viewModel.addCatch(fishCatch, image: selectedImage)
+        dismiss()
+    }
+}
+
+#Preview {
+    AddFishSheet(viewModel: FishViewModel())
+}
+
