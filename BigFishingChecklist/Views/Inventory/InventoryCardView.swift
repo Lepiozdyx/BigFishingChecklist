@@ -27,7 +27,6 @@ struct InventoryCardView: View {
                 Text("Quantity: \(item.quantity)")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
-                
                 Text(item.itemDescription ?? "")
                     .font(.subheadline)
                     .foregroundColor(.secondary)

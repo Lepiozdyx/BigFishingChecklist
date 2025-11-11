@@ -9,6 +9,8 @@ struct AddFishSheet: View {
     @State private var catchDescription = ""
     @State private var selectedImage: UIImage?
     
+    @FocusState private var isFocused: Bool
+    
     private var canSave: Bool {
         !name.isEmpty && !quantity.isEmpty && Int(quantity) != nil
     }
@@ -20,6 +22,7 @@ struct AddFishSheet: View {
                     TextField("Fish Name/Type", text: $name)
                     TextField("Quantity Caught", text: $quantity)
                         .keyboardType(.numberPad)
+                        .focused($isFocused)
                 }
                 
                 Section("Description") {
@@ -51,6 +54,9 @@ struct AddFishSheet: View {
                     .disabled(!canSave)
                 }
             }
+            //            .onTapGesture {
+            //                isFocused = false
+            //            }
         }
     }
     
