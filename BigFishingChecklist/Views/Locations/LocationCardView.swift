@@ -5,13 +5,13 @@ struct LocationCardView: View {
     let location: Location
     
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: .top, spacing: 12) {
             if let imageName = location.imageName,
                let image = PhotoManager.shared.loadPhoto(named: imageName) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: 100, height: 100)
+                    .frame(width: 80, height: 80)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
             } else if let lat = location.latitude, let lon = location.longitude {
                 Map(initialPosition: .region(
@@ -44,13 +44,16 @@ struct LocationCardView: View {
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
+                Text(location.locationDescription ?? "")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
             }
             
             Spacer()
             
-            Image(systemName: "chevron.right")
+            Image(systemName: Constants.SFSymbols.change)
                 .foregroundColor(.secondary)
-                .font(.caption)
+                .font(.subheadline)
         }
         .padding()
         .cardStyle()
