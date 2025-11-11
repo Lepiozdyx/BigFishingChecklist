@@ -10,9 +10,9 @@ struct LocationsView: View {
                 if viewModel.locations.isEmpty {
                     EmptyStateView(
                         icon: Constants.SFSymbols.location,
-                        title: "No Locations",
                         description: "Mark your favorite fishing spots on the map. Add photos, descriptions, and coordinates to remember the best locations."
                     )
+                    .padding()
                 } else {
                     ScrollView {
                         VStack(spacing: 16) {

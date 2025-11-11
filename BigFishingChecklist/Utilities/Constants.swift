@@ -11,9 +11,9 @@ enum Constants {
     }
     
     enum SFSymbols {
-        static let checklist = "list.bullet.clipboard"
-        static let inventory = "archivebox"
-        static let fish = "fish"
+        static let checklist = "list.bullet"
+        static let inventory = "shippingbox"
+        static let fish = "fish.fill"
         static let location = "mappin.and.ellipse"
         static let add = "plus"
         static let delete = "trash"

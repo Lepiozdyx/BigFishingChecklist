@@ -10,9 +10,9 @@ struct InventoryView: View {
                 if viewModel.items.isEmpty {
                     EmptyStateView(
                         icon: Constants.SFSymbols.inventory,
-                        title: "No Inventory",
                         description: "Add your fishing gear and equipment to keep track of your inventory. Include photos, quantities, and descriptions."
                     )
+                    .padding()
                 } else {
                     ScrollView {
                         VStack(spacing: 16) {

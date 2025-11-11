@@ -21,7 +21,7 @@ struct PhotoPickerButton: View {
                         .font(.system(size: 40))
                         .foregroundColor(.secondary)
                     Text(placeholder)
-                        .font(.caption)
+                        .font(.system(size: 12))
                         .foregroundColor(.secondary)
                 }
                 .frame(width: 100, height: 100)
@@ -29,6 +29,7 @@ struct PhotoPickerButton: View {
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             }
         }
+        .shadow(radius: 3, x: 1, y: 1)
         .onChange(of: selectedItem) { _, newItem in
             Task {
                 if let data = try? await newItem?.loadTransferable(type: Data.self),

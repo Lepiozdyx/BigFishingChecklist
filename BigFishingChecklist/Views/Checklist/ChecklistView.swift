@@ -10,9 +10,9 @@ struct ChecklistView: View {
                 if viewModel.checklists.isEmpty {
                     EmptyStateView(
                         icon: Constants.SFSymbols.checklist,
-                        title: "No Checklists",
                         description: "Create your first checklist to organize your fishing trip. Select a date, choose your target fish, and pick the gear you need."
                     )
+                    .padding()
                 } else {
                     ScrollView {
                         VStack(spacing: 16) {
@@ -47,6 +47,7 @@ struct ChecklistView: View {
                     ToolbarItem(placement: .primaryAction) {
                         Button(action: { showingAddSheet = true }) {
                             Image(systemName: Constants.SFSymbols.add)
+                                .foregroundStyle(.accent)
                         }
                     }
                 }

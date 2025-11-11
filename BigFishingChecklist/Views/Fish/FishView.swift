@@ -10,9 +10,9 @@ struct FishView: View {
                 if viewModel.catches.isEmpty {
                     EmptyStateView(
                         icon: Constants.SFSymbols.fish,
-                        title: "No Catches",
                         description: "Record your catches here! Add the fish type, quantity, and photos to build your fishing journal."
                     )
+                    .padding()
                 } else {
                     ScrollView {
                         VStack(spacing: 16) {
