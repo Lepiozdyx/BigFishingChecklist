@@ -9,6 +9,8 @@ struct AddInventorySheet: View {
     @State private var itemDescription = ""
     @State private var selectedImage: UIImage?
     
+    @FocusState private var isFocused: Bool
+    
     private var canSave: Bool {
         !name.isEmpty && !quantity.isEmpty && Int(quantity) != nil
     }
@@ -20,6 +22,7 @@ struct AddInventorySheet: View {
                     TextField("Name", text: $name)
                     TextField("Quantity", text: $quantity)
                         .keyboardType(.numberPad)
+                        .focused($isFocused)
                 }
                 
                 Section("Description") {
@@ -51,6 +54,9 @@ struct AddInventorySheet: View {
                     .disabled(!canSave)
                 }
             }
+//            .onTapGesture {
+//                isFocused = false
+//            }
         }
     }
     

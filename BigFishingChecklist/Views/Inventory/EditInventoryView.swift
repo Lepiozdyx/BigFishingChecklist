@@ -12,6 +12,8 @@ struct EditInventoryView: View {
     @State private var hasExistingImage: Bool
     @State private var showingDeleteAlert = false
     
+    @FocusState private var isFocused: Bool
+    
     init(viewModel: InventoryViewModel, item: InventoryItem) {
         self.viewModel = viewModel
         self.item = item
@@ -36,6 +38,7 @@ struct EditInventoryView: View {
                 TextField("Name", text: $name)
                 TextField("Quantity", text: $quantity)
                     .keyboardType(.numberPad)
+                    .focused($isFocused)
             }
             
             Section("Description") {
@@ -84,6 +87,9 @@ struct EditInventoryView: View {
         } message: {
             Text("Are you sure you want to delete this item?")
         }
+//        .onTapGesture {
+//            isFocused = false
+//        }
     }
     
     private func saveChanges() {

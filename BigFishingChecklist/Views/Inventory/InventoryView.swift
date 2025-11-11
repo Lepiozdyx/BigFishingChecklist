@@ -45,6 +45,7 @@ struct InventoryView: View {
                     ToolbarItem(placement: .primaryAction) {
                         Button(action: { showingAddSheet = true }) {
                             Image(systemName: Constants.SFSymbols.add)
+                                .foregroundStyle(.accent)
                         }
                     }
                 }

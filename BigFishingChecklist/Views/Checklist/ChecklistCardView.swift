@@ -6,10 +6,16 @@ struct ChecklistCardView: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
+            HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(checklist.fishType)
-                        .font(.headline)
+                    HStack(spacing: 2){
+                        Image(systemName: Constants.SFSymbols.fish)
+                            .font(.caption2)
+                            .foregroundStyle(.accent.opacity(0.5))
+                        Text(checklist.fishType)
+                            .font(.headline)
+                    }
+                    
                     Text(checklist.date.displayFormat)
                         .font(.subheadline)
                         .foregroundColor(.secondary)
@@ -25,6 +31,10 @@ struct ChecklistCardView: View {
             
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
+                    Image(systemName: Constants.SFSymbols.inventory)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    
                     Text("What to Take")
                         .font(.subheadline)
                         .fontWeight(.medium)
@@ -33,7 +43,7 @@ struct ChecklistCardView: View {
                     
                     Text("\(checklist.checkedCount)/\(checklist.totalCount)")
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(.blue)
                 }
                 
                 ProgressView(value: checklist.progress)

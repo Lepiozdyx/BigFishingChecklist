@@ -19,7 +19,7 @@ struct EmptyStateView: View {
             }
             .padding()
             .background(
-                RoundedRectangle(cornerRadius: 20)
+                RoundedRectangle(cornerRadius: 12)
                     .foregroundStyle(.ultraThinMaterial)
             )
             

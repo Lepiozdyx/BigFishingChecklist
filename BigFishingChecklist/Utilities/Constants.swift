@@ -22,6 +22,7 @@ enum Constants {
         static let checkmark = "checkmark.circle.fill"
         static let circle = "circle"
         static let map = "map"
+        static let change = "square.and.pencil"
     }
     
     enum UserDefaultsKeys {
