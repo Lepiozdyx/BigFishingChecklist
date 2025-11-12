@@ -5,15 +5,8 @@ struct LocationCardView: View {
     let location: Location
     
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            if let imageName = location.imageName,
-               let image = PhotoManager.shared.loadPhoto(named: imageName) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 80, height: 80)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
-            } else if let lat = location.latitude, let lon = location.longitude {
+        VStack(spacing: 0) {
+            if let lat = location.latitude, let lon = location.longitude {
                 Map(initialPosition: .region(
                     MKCoordinateRegion(
                         center: CLLocationCoordinate2D(latitude: lat, longitude: lon),
@@ -25,37 +18,41 @@ struct LocationCardView: View {
                             .foregroundColor(.red)
                     }
                 }
-                .frame(width: 100, height: 100)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-            } else {
-                Image(systemName: Constants.SFSymbols.map)
-                    .font(.system(size: 40))
-                    .foregroundColor(.secondary)
-                    .frame(width: 100, height: 100)
-                    .background(Color(.systemGray6))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                .frame(height: 120)
+                .clipped()
+            } else if let imageName = location.imageName,
+                      let image = PhotoManager.shared.loadPhoto(named: imageName) {
+                       Image(uiImage: image)
+                           .resizable()
+                           .scaledToFill()
+                           .frame(height: 120)
+                           .clipped()
             }
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(location.name)
                     .font(.headline)
+                    .lineLimit(1)
                 if let lat = location.latitude, let lon = location.longitude {
                     Text("\(lat, specifier: "%.4f"), \(lon, specifier: "%.4f")")
                         .font(.caption)
                         .foregroundColor(.secondary)
+                        .lineLimit(1)
                 }
-                Text(location.locationDescription ?? "")
-                    .font(.subheadline)
-                    .foregroundColor(.secondary)
+                if let description = location.locationDescription, !description.isEmpty {
+                    Text(description)
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .lineLimit(2)
+                }
+                Spacer(minLength: 0)
             }
-            
-            Spacer()
-            
-            Image(systemName: Constants.SFSymbols.change)
-                .foregroundColor(.secondary)
-                .font(.subheadline)
+            .frame(height: 120)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12)
         }
-        .padding()
+        .frame(maxWidth: .infinity)
+        .frame(height: 240)
         .cardStyle()
     }
 }

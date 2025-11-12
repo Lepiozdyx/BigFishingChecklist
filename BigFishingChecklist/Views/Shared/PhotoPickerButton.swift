@@ -21,7 +21,7 @@ struct PhotoPickerButton: View {
                         .font(.system(size: 40))
                         .foregroundColor(.secondary)
                     Text(placeholder)
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundColor(.secondary)
                 }
                 .frame(width: 100, height: 100)

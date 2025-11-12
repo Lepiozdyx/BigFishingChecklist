@@ -25,15 +25,17 @@ struct LocationsView: View {
                             }
                             .padding(.horizontal)
                             
-                            ForEach(viewModel.locations) { location in
-                                NavigationLink {
-                                    EditLocationView(viewModel: viewModel, location: location)
-                                } label: {
-                                    LocationCardView(location: location)
+                            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: 8) {
+                                ForEach(viewModel.locations) { location in
+                                    NavigationLink {
+                                        EditLocationView(viewModel: viewModel, location: location)
+                                    } label: {
+                                        LocationCardView(location: location)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
-                                .padding(.horizontal)
                             }
+                            .padding(.horizontal)
                         }
                         .padding(.vertical)
                     }

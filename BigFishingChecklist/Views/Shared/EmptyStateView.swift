@@ -8,11 +8,11 @@ struct EmptyStateView: View {
         VStack {
             VStack(spacing: 20) {
                 Image(systemName: icon)
-                    .font(.system(size: 40))
+                    .font(.title3)
                     .foregroundColor(.secondary)
 
                 Text(description)
-                    .font(.system(size: 16))
+                    .font(.subheadline)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 40)
