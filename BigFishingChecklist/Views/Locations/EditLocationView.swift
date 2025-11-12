@@ -40,7 +40,7 @@ struct EditLocationView: View {
             }
             
             Section("Map") {
-                MapPinSelector(latitude: $latitude, longitude: $longitude)
+                MapPinSelector(latitude: $latitude, longitude: $longitude, userLocation: nil)
             }
             
             Section("Description") {

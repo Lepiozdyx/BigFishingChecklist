@@ -4,16 +4,13 @@ import MapKit
 struct AddLocationSheet: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject var viewModel: LocationViewModel
+    @StateObject private var locationManager = LocationManager()
     
     @State private var name = ""
     @State private var latitude: Double?
     @State private var longitude: Double?
     @State private var locationDescription = ""
     @State private var selectedImage: UIImage?
-    @State private var region = MKCoordinateRegion(
-        center: CLLocationCoordinate2D(latitude: 37.7749, longitude: -122.4194),
-        span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
-    )
     
     private var canSave: Bool {
         !name.isEmpty
@@ -27,7 +24,11 @@ struct AddLocationSheet: View {
                 }
                 
                 Section("Map") {
-                    MapPinSelector(latitude: $latitude, longitude: $longitude)
+                    MapPinSelector(
+                        latitude: $latitude,
+                        longitude: $longitude,
+                        userLocation: locationManager.userLocation
+                    )
                 }
                 
                 Section("Description") {
@@ -45,6 +46,14 @@ struct AddLocationSheet: View {
             }
             .navigationTitle("Add Location")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                if locationManager.authorizationStatus == .notDetermined {
+                    locationManager.requestLocationPermission()
+                } else if locationManager.authorizationStatus == .authorizedWhenInUse ||
+                          locationManager.authorizationStatus == .authorizedAlways {
+                    locationManager.requestLocation()
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close") {
@@ -77,6 +86,7 @@ struct AddLocationSheet: View {
 struct MapPinSelector: View {
     @Binding var latitude: Double?
     @Binding var longitude: Double?
+    let userLocation: CLLocationCoordinate2D?
     
     @State private var position: MapCameraPosition = .region(
         MKCoordinateRegion(
@@ -84,6 +94,28 @@ struct MapPinSelector: View {
             span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
         )
     )
+    
+    init(latitude: Binding<Double?>, longitude: Binding<Double?>, userLocation: CLLocationCoordinate2D?) {
+        _latitude = latitude
+        _longitude = longitude
+        self.userLocation = userLocation
+        
+        if let lat = latitude.wrappedValue, let lon = longitude.wrappedValue {
+            _position = State(initialValue: .region(
+                MKCoordinateRegion(
+                    center: CLLocationCoordinate2D(latitude: lat, longitude: lon),
+                    span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+                )
+            ))
+        } else if let userLoc = userLocation {
+            _position = State(initialValue: .region(
+                MKCoordinateRegion(
+                    center: userLoc,
+                    span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+                )
+            ))
+        }
+    }
     
     var body: some View {
         VStack {
@@ -102,6 +134,18 @@ struct MapPinSelector: View {
                 let center = context.region.center
                 latitude = center.latitude
                 longitude = center.longitude
+            }
+            .onChange(of: userLocation) { _, newLocation in
+                if let location = newLocation, latitude == nil, longitude == nil {
+                    position = .region(
+                        MKCoordinateRegion(
+                            center: location,
+                            span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+                        )
+                    )
+                    latitude = location.latitude
+                    longitude = location.longitude
+                }
             }
             
             if let lat = latitude, let lon = longitude {

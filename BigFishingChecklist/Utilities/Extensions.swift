@@ -1,5 +1,6 @@
 import SwiftUI
 import Combine
+import CoreLocation
 
 extension Date {
     func formatted(as format: String = "MMM d, yyyy") -> String {
@@ -29,6 +30,12 @@ extension View {
             .padding()
             .background(Color.accentColor)
             .cornerRadius(10)
+    }
+}
+
+extension CLLocationCoordinate2D: @retroactive Equatable {
+    public static func == (lhs: CLLocationCoordinate2D, rhs: CLLocationCoordinate2D) -> Bool {
+        lhs.latitude == rhs.latitude && lhs.longitude == rhs.longitude
     }
 }
 
