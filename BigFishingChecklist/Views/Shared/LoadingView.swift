@@ -1,11 +1,3 @@
-//
-//  LoadingView.swift
-//  BigFishingChecklist
-//
-//  Created by Alex on 12.11.2025.
-//
-
-
 import SwiftUI
 
 struct LoadingView: View {

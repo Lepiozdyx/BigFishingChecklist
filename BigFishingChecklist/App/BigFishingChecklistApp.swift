@@ -4,7 +4,7 @@ import SwiftUI
 struct BigFishingChecklistApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabBarView()
         }
     }
 }

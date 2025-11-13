@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ContentView: View {
+struct MainTabBarView: View {
     var body: some View {
         TabView {
             ChecklistView()
@@ -27,5 +27,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    MainTabBarView()
 }
