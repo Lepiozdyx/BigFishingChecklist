@@ -12,3 +12,4 @@ struct ChecklistItem: Identifiable, Codable, Equatable {
     }
 }
 
+

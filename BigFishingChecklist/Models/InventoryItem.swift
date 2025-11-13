@@ -16,3 +16,4 @@ struct InventoryItem: Identifiable, Codable, Equatable {
     }
 }
 
+

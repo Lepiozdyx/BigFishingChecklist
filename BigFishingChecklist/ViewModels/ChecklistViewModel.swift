@@ -12,10 +12,12 @@ final class ChecklistViewModel: ObservableObject {
     
     func loadChecklists() {
         checklists = persistenceManager.load(forKey: Constants.UserDefaultsKeys.checklists)
+        sortChecklists()
     }
     
     func addChecklist(_ checklist: FishingChecklist) {
         checklists.append(checklist)
+        sortChecklists()
         saveChecklists()
     }
     
@@ -27,6 +29,7 @@ final class ChecklistViewModel: ObservableObject {
     func updateChecklist(_ checklist: FishingChecklist) {
         if let index = checklists.firstIndex(where: { $0.id == checklist.id }) {
             checklists[index] = checklist
+            sortChecklists()
             saveChecklists()
         }
     }
@@ -44,5 +47,10 @@ final class ChecklistViewModel: ObservableObject {
     private func saveChecklists() {
         persistenceManager.save(checklists, forKey: Constants.UserDefaultsKeys.checklists)
     }
+    
+    private func sortChecklists() {
+        checklists.sort { $0.date < $1.date }
+    }
 }
+
 
