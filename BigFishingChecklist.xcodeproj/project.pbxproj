@@ -6,20 +6,86 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		FAFE70182EC63539001F9925 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = FAFE70172EC63539001F9925 /* FirebaseMessaging */; };
+		FAFE70812EC635BC001F9925 /* NotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FAFE707A2EC635BC001F9925 /* NotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FAFE707F2EC635BC001F9925 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA75CD372EBE56C90046722C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FAFE70792EC635BC001F9925;
+			remoteInfo = NotificationService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		FAFE70862EC635BC001F9925 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				FAFE70812EC635BC001F9925 /* NotificationService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		FA75CD3F2EBE56C90046722C /* BigFishingChecklist.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BigFishingChecklist.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FAFE707A2EC635BC001F9925 /* NotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		FAFE701A2EC63553001F9925 /* Exceptions for "BigFishingChecklist" folder in "BigFishingChecklist" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = FA75CD3E2EBE56C90046722C /* BigFishingChecklist */;
+		};
+		FAFE70852EC635BC001F9925 /* Exceptions for "NotificationService" folder in "NotificationService" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = FAFE70792EC635BC001F9925 /* NotificationService */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		FA75CD412EBE56C90046722C /* BigFishingChecklist */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FAFE701A2EC63553001F9925 /* Exceptions for "BigFishingChecklist" folder in "BigFishingChecklist" target */,
+			);
 			path = BigFishingChecklist;
+			sourceTree = "<group>";
+		};
+		FAFE707B2EC635BC001F9925 /* NotificationService */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FAFE70852EC635BC001F9925 /* Exceptions for "NotificationService" folder in "NotificationService" target */,
+			);
+			path = NotificationService;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		FA75CD3C2EBE56C90046722C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FAFE70182EC63539001F9925 /* FirebaseMessaging in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FAFE70772EC635BC001F9925 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +99,7 @@
 			isa = PBXGroup;
 			children = (
 				FA75CD412EBE56C90046722C /* BigFishingChecklist */,
+				FAFE707B2EC635BC001F9925 /* NotificationService */,
 				FA75CD402EBE56C90046722C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +108,7 @@
 			isa = PBXGroup;
 			children = (
 				FA75CD3F2EBE56C90046722C /* BigFishingChecklist.app */,
+				FAFE707A2EC635BC001F9925 /* NotificationService.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -55,20 +123,45 @@
 				FA75CD3B2EBE56C90046722C /* Sources */,
 				FA75CD3C2EBE56C90046722C /* Frameworks */,
 				FA75CD3D2EBE56C90046722C /* Resources */,
+				FAFE70862EC635BC001F9925 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				FAFE70802EC635BC001F9925 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				FA75CD412EBE56C90046722C /* BigFishingChecklist */,
 			);
 			name = BigFishingChecklist;
 			packageProductDependencies = (
+				FAFE70172EC63539001F9925 /* FirebaseMessaging */,
 			);
 			productName = BigFishingChecklist;
 			productReference = FA75CD3F2EBE56C90046722C /* BigFishingChecklist.app */;
 			productType = "com.apple.product-type.application";
+		};
+		FAFE70792EC635BC001F9925 /* NotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FAFE70822EC635BC001F9925 /* Build configuration list for PBXNativeTarget "NotificationService" */;
+			buildPhases = (
+				FAFE70762EC635BC001F9925 /* Sources */,
+				FAFE70772EC635BC001F9925 /* Frameworks */,
+				FAFE70782EC635BC001F9925 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				FAFE707B2EC635BC001F9925 /* NotificationService */,
+			);
+			name = NotificationService;
+			packageProductDependencies = (
+			);
+			productName = NotificationService;
+			productReference = FAFE707A2EC635BC001F9925 /* NotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -83,6 +176,9 @@
 					FA75CD3E2EBE56C90046722C = {
 						CreatedOnToolsVersion = 26.1;
 					};
+					FAFE70792EC635BC001F9925 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
 				};
 			};
 			buildConfigurationList = FA75CD3A2EBE56C90046722C /* Build configuration list for PBXProject "BigFishingChecklist" */;
@@ -94,18 +190,29 @@
 			);
 			mainGroup = FA75CD362EBE56C90046722C;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FAFE70162EC63539001F9925 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = FA75CD402EBE56C90046722C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				FA75CD3E2EBE56C90046722C /* BigFishingChecklist */,
+				FAFE70792EC635BC001F9925 /* NotificationService */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		FA75CD3D2EBE56C90046722C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FAFE70782EC635BC001F9925 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +229,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FAFE70762EC635BC001F9925 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FAFE70802EC635BC001F9925 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FAFE70792EC635BC001F9925 /* NotificationService */;
+			targetProxy = FAFE707F2EC635BC001F9925 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		FA75CD482EBE56C90046722C /* Debug */ = {
@@ -249,10 +371,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BigFishingChecklist/BigFishingChecklist.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BigFishingChecklist/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Big Fishing Checklist";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We need access to your location to mark fishing spots on the map.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to add photos to your fishing inventory, catches, and locations.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -266,7 +391,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.app.BigFishingChecklist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bigfishing.check;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -287,10 +412,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BigFishingChecklist/BigFishingChecklist.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BigFishingChecklist/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Big Fishing Checklist";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We need access to your location to mark fishing spots on the map.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to add photos to your fishing inventory, catches, and locations.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -304,7 +432,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.app.BigFishingChecklist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bigfishing.check;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -313,6 +441,70 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FAFE70832EC635BC001F9925 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationService;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bigfishing.check.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FAFE70842EC635BC001F9925 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationService;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bigfishing.check.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -341,7 +533,35 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		FAFE70822EC635BC001F9925 /* Build configuration list for PBXNativeTarget "NotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FAFE70832EC635BC001F9925 /* Debug */,
+				FAFE70842EC635BC001F9925 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FAFE70162EC63539001F9925 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.5.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FAFE70172EC63539001F9925 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FAFE70162EC63539001F9925 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = FA75CD372EBE56C90046722C /* Project object */;
 }

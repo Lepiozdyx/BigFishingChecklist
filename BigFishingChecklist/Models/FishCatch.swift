@@ -17,3 +17,4 @@ struct FishCatch: Identifiable, Codable, Equatable {
 }
 
 
+

@@ -29,3 +29,4 @@ struct FishingChecklist: Identifiable, Codable, Equatable {
 }
 
 
+
