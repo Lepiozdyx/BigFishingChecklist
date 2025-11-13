@@ -12,6 +12,8 @@ struct AddLocationSheet: View {
     @State private var locationDescription = ""
     @State private var selectedImage: UIImage?
     
+    @FocusState private var isFocused: Bool
+    
     private var canSave: Bool {
         !name.isEmpty
     }
@@ -21,6 +23,7 @@ struct AddLocationSheet: View {
             Form {
                 Section {
                     TextField("Location Name", text: $name)
+                        .focused($isFocused)
                 }
                 
                 Section("Map") {
@@ -34,6 +37,7 @@ struct AddLocationSheet: View {
                 Section("Description") {
                     TextEditor(text: $locationDescription)
                         .frame(minHeight: 100)
+                        .focused($isFocused)
                 }
                 
                 Section("Image") {
@@ -43,6 +47,9 @@ struct AddLocationSheet: View {
                         Spacer()
                     }
                 }
+            }
+            .onTapGesture {
+                isFocused = false
             }
             .navigationTitle("Add Location")
             .navigationBarTitleDisplayMode(.inline)

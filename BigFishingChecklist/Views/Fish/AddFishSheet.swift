@@ -20,6 +20,7 @@ struct AddFishSheet: View {
             Form {
                 Section {
                     TextField("Fish Name/Type", text: $name)
+                        .focused($isFocused)
                     TextField("Quantity Caught", text: $quantity)
                         .keyboardType(.numberPad)
                         .focused($isFocused)
@@ -28,6 +29,7 @@ struct AddFishSheet: View {
                 Section("Description") {
                     TextEditor(text: $catchDescription)
                         .frame(minHeight: 100)
+                        .focused($isFocused)
                 }
                 
                 Section("Image") {
@@ -37,6 +39,9 @@ struct AddFishSheet: View {
                         Spacer()
                     }
                 }
+            }
+            .onTapGesture {
+                isFocused = false
             }
             .navigationTitle("Add Catch")
             .navigationBarTitleDisplayMode(.inline)
@@ -54,9 +59,6 @@ struct AddFishSheet: View {
                     .disabled(!canSave)
                 }
             }
-            //            .onTapGesture {
-            //                isFocused = false
-            //            }
         }
     }
     

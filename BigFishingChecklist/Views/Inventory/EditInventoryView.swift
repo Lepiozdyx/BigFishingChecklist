@@ -36,6 +36,7 @@ struct EditInventoryView: View {
         Form {
             Section {
                 TextField("Name", text: $name)
+                    .focused($isFocused)
                 TextField("Quantity", text: $quantity)
                     .keyboardType(.numberPad)
                     .focused($isFocused)
@@ -44,6 +45,7 @@ struct EditInventoryView: View {
             Section("Description") {
                 TextEditor(text: $itemDescription)
                     .frame(minHeight: 100)
+                    .focused($isFocused)
             }
             
             Section("Image") {
@@ -58,6 +60,7 @@ struct EditInventoryView: View {
                         selectedImage = nil
                     }
                     .foregroundColor(.red)
+                    .buttonStyle(.plain)
                 }
             }
             
@@ -66,7 +69,11 @@ struct EditInventoryView: View {
                     showingDeleteAlert = true
                 }
                 .foregroundColor(.red)
+                .buttonStyle(.plain)
             }
+        }
+        .onTapGesture {
+            isFocused = false
         }
         .navigationTitle("Edit Item")
         .navigationBarTitleDisplayMode(.inline)
@@ -87,9 +94,6 @@ struct EditInventoryView: View {
         } message: {
             Text("Are you sure you want to delete this item?")
         }
-//        .onTapGesture {
-//            isFocused = false
-//        }
     }
     
     private func saveChanges() {

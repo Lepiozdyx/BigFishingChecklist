@@ -14,6 +14,8 @@ struct EditLocationView: View {
     @State private var hasExistingImage: Bool
     @State private var showingDeleteAlert = false
     
+    @FocusState private var isFocused: Bool
+    
     init(viewModel: LocationViewModel, location: Location) {
         self.viewModel = viewModel
         self.location = location
@@ -37,6 +39,7 @@ struct EditLocationView: View {
         Form {
             Section {
                 TextField("Location Name", text: $name)
+                    .focused($isFocused)
             }
             
             Section("Map") {
@@ -46,6 +49,7 @@ struct EditLocationView: View {
             Section("Description") {
                 TextEditor(text: $locationDescription)
                     .frame(minHeight: 100)
+                    .focused($isFocused)
             }
             
             Section("Image") {
@@ -60,6 +64,7 @@ struct EditLocationView: View {
                         selectedImage = nil
                     }
                     .foregroundColor(.red)
+                    .buttonStyle(.plain)
                 }
             }
             
@@ -68,7 +73,11 @@ struct EditLocationView: View {
                     showingDeleteAlert = true
                 }
                 .foregroundColor(.red)
+                .buttonStyle(.plain)
             }
+        }
+        .onTapGesture {
+            isFocused = false
         }
         .navigationTitle("Edit Location")
         .navigationBarTitleDisplayMode(.inline)

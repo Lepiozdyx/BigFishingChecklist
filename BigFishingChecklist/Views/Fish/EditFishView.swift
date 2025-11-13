@@ -12,6 +12,8 @@ struct EditFishView: View {
     @State private var hasExistingImage: Bool
     @State private var showingDeleteAlert = false
     
+    @FocusState private var isFocused: Bool
+    
     init(viewModel: FishViewModel, fishCatch: FishCatch) {
         self.viewModel = viewModel
         self.fishCatch = fishCatch
@@ -34,13 +36,16 @@ struct EditFishView: View {
         Form {
             Section {
                 TextField("Fish Name/Type", text: $name)
+                    .focused($isFocused)
                 TextField("Quantity Caught", text: $quantity)
                     .keyboardType(.numberPad)
+                    .focused($isFocused)
             }
             
             Section("Description") {
                 TextEditor(text: $catchDescription)
                     .frame(minHeight: 100)
+                    .focused($isFocused)
             }
             
             Section("Image") {
@@ -55,6 +60,7 @@ struct EditFishView: View {
                         selectedImage = nil
                     }
                     .foregroundColor(.red)
+                    .buttonStyle(.plain)
                 }
             }
             
@@ -63,7 +69,11 @@ struct EditFishView: View {
                     showingDeleteAlert = true
                 }
                 .foregroundColor(.red)
+                .buttonStyle(.plain)
             }
+        }
+        .onTapGesture {
+            isFocused = false
         }
         .navigationTitle("Edit Catch")
         .navigationBarTitleDisplayMode(.inline)

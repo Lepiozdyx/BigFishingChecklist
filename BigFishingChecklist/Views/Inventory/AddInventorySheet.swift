@@ -20,6 +20,7 @@ struct AddInventorySheet: View {
             Form {
                 Section {
                     TextField("Name", text: $name)
+                        .focused($isFocused)
                     TextField("Quantity", text: $quantity)
                         .keyboardType(.numberPad)
                         .focused($isFocused)
@@ -28,6 +29,7 @@ struct AddInventorySheet: View {
                 Section("Description") {
                     TextEditor(text: $itemDescription)
                         .frame(minHeight: 100)
+                        .focused($isFocused)
                 }
                 
                 Section("Image") {
@@ -37,6 +39,9 @@ struct AddInventorySheet: View {
                         Spacer()
                     }
                 }
+            }
+            .onTapGesture {
+                isFocused = false
             }
             .navigationTitle("Add Item")
             .navigationBarTitleDisplayMode(.inline)
@@ -54,9 +59,6 @@ struct AddInventorySheet: View {
                     .disabled(!canSave)
                 }
             }
-//            .onTapGesture {
-//                isFocused = false
-//            }
         }
     }
     

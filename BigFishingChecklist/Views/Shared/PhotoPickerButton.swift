@@ -29,6 +29,7 @@ struct PhotoPickerButton: View {
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             }
         }
+        .buttonStyle(.plain)
         .shadow(radius: 3, x: 1, y: 1)
         .onChange(of: selectedItem) { _, newItem in
             Task {
