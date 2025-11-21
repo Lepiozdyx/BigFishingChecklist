@@ -1,34 +1,34 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var state = AppStateManager()
-    @StateObject private var manager = FirebaseManager.shared
+    
+    @StateObject private var manager = AppStateManager()
         
     var body: some View {
         Group {
-            switch state.appState {
-            case .fetch:
+            switch manager.appState {
+            case .request:
                 LoadingView()
+                
             case .support:
-                if let url = state.webManager.bfcURL {
-                    WebViewManager(url: url, webManager: state.webManager)
-                } else if let fcmToken = manager.fcmToken {
-                    WebViewManager(
-                        url: NetworkManager.getInitialURL(fcmToken: fcmToken),
-                        webManager: state.webManager
+                if let url = manager.networkManager.gameURL {
+                    WKWebViewManager(
+                        url: url,
+                        webManager: manager.networkManager
                     )
                 } else {
-                    WebViewManager(
+                    WKWebViewManager(
                         url: NetworkManager.initialURL,
-                        webManager: state.webManager
+                        webManager: manager.networkManager
                     )
                 }
-            case .final:
+                
+            case .loading:
                 MainTabBarView()
             }
         }
         .onAppear {
-            state.stateCheck()
+            manager.stateRequest()
         }
     }
 }
